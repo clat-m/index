@@ -74,6 +74,7 @@ S("ハッピ",2000,"F",["F"]),
 ];
 const WARN='<p class="warn">【ご注意】26枚以上のご注文は、1枚分が無料になります。ご入力の枚数は、無料分を含めた「お手元に届けたい枚数」です。（例：26枚と入力 → お支払いは25枚分）</p>';
 const ORDER_URL="https://clat-m.github.io/index/order.html";
+function goT(u){try{top.location.href=u;}catch(e){open(u,"_blank");}return false;}
 const LINE_ID="@clat-m";
 let LAST=null,WHEN=0,eW=0;
 const DK=[["m","みんな割"],["r","リピ割"],["t","#タグ付け割"],["e","アンケート割"],["a","メディアぷらす"]];
@@ -255,7 +256,7 @@ const msg="【クラTマガジン】見積の問い合わせ\n商品：" + p.n +
 rows.map(r=>"・" + r[0]+ "：" +(r[1]<0?"-":"")+ yen(Math.abs(r[1]))).join("\n")+
 "\n概算合計（税込）：" + yen(total)+ "\n※自動見積の概算です。";
 const tr=r=>'<tr><td>' + r[0]+ '</td><td>' +(r[1]<0?"-":"")+ yen(Math.abs(r[1]))+ '</td></tr>';
-const orderBtn='<a class="btn blue" target="_blank" rel="noopener" href="' + ORDER_URL + '#e=' + stEnc()+ '">この内容で注文する</a>';
+const orderBtn='<a class="btn blue" href="' + ORDER_URL + '#e=' + stEnc()+ '" onclick="return goT(this.href)">この内容で注文する</a>';
 const lineBtn='<a class="btn" target="_blank" rel="noopener" href="https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID)+ '/?' + encodeURIComponent(msg)+ '">この内容で問い合わせる（LINE）</a>' +
 '<p class="note">LINEが開き、見積内容が入力された状態になります。送信ボタンを押すと送られます。</p>';
 out.innerHTML='<p class="total">' + yen(total)+ '</p><p class="per">税込 ／ 1枚あたり平均 ' + yen(total / tot)+ '</p>' + selHtml;
