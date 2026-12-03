@@ -11,6 +11,36 @@
 </style>
 </head>
 <body>
+<style>
+html{scroll-padding-top:76px}
+.sh{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.15);height:67px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 12px}
+.sh .logo img{display:block;height:30px;width:auto}
+.hb{width:52px;height:52px;border:0;background:none;cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.hb span{display:block;width:24px;height:3px;background:#e7364a}
+#dw{position:fixed;inset:0;z-index:60;background:rgba(238,238,238,.9)}#dw[hidden]{display:none}
+#dw .bx{position:absolute;top:20px;right:20px;bottom:20px;width:264px;max-width:calc(100% - 40px);background:#fff;border-radius:10px;box-shadow:0 6px 15px rgba(0,0,0,.2);overflow:auto;padding:8px 18px 18px;font-family:"Noto Sans JP",sans-serif}
+#dw .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#dw .tp img{width:149px;height:auto;display:block}
+#dw .x{border:0;background:none;font-size:2rem;line-height:1;color:#333;cursor:pointer;padding:4px 6px}
+#dw .ln{display:block;color:#ffa9b3;text-decoration:none;font-size:14px;padding:6px 0 6px 18px;position:relative}
+#dw .ln:before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;border-top:2px solid #ffa9b3;border-right:2px solid #ffa9b3;transform:translateY(-50%) rotate(45deg)}
+#dw .hd{font-size:12px;font-weight:700;color:#333;margin:6px 0 0}
+#dw .nt{font-size:10px;font-weight:700;color:#e7364a;margin:14px 0 4px}
+#dw .bt{display:block;text-align:center;border:1px solid #e7364a;border-radius:4px;color:#e7364a;text-decoration:none;font-size:14px;padding:11px 4px;margin:0 0 10px}
+#dw .bt.g{border-color:#ccc;color:#333}
+#dw .dl{font-size:14px;font-weight:700;color:#333;margin:14px 0 8px}#dw .sm{font-size:12px;color:#55554f;text-align:center;margin:0}
+@media (min-width:768px){.sh{height:70px;padding:0 20px 0 30px}.sh .logo img{height:47px}}
+</style>
+<header class="sh"><a class="logo" href="https://clat-m.com/" aria-label="クラTマガジン トップページへ"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/4Ra4ANrzWD/s-394x126_webp_45df2d94-f32c-487a-8bb4-47ca14bd1249.webp" alt="クラTマガジン"></a><button type="button" class="hb" id="hb" aria-label="メニューを開く"><span></span><span></span><span></span></button></header>
+<div id="dw" hidden><div class="bx"><div class="tp"><a href="https://clat-m.com/" aria-label="トップページへ"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/4Ra4ANrzWD/s-394x126_webp_45df2d94-f32c-487a-8bb4-47ca14bd1249.webp" alt="クラTマガジン"></a><button type="button" class="x" id="dwx" aria-label="メニューを閉じる">×</button></div><nav id="dwn"></nav></div></div>
+<script>
+(function(){
+var S="https://clat-m.com/",L=function(a){return a.map(function(x){return '<a class="ln" href="'+(x[1].indexOf("http")?S+x[1]:x[1])+'">'+x[0]+'</a>'}).join("")};
+document.getElementById("dwn").innerHTML=L([["トップページ",""],["お得な学割","discount"]])+'<p class="hd">初めてご注文の方に</p>'+L([["① アイテムを選ぶ","item"],["② デザインを決める","choice"],["③ プリント方法を選ぶ","processing"],["LINEでかんたん注文","notice"],["注文用紙の書き方","notice#not-02"],["よくある質問","notice#not-022-1"],["お支払いについて","notice#not-223"],["送料について","notice#not-03"],["重要なお知らせ","notice#not-4"],["かんたん見積り","https://clat-m.github.io/index/estimate.html"],["デザインシュミレータ（テスト中）","simulator"]])+'<p class="nt">簡単なアンケートに答えて500円引き↓</p><a class="bt" href="'+S+'question">アンケートフォーム</a><a class="bt" href="'+S+'name">ネーム・ゼッケン入力フォーム</a><p class="dl">各種ダウンロード</p><a class="bt g" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1bT9FVvq5gXyyoGiFbsCn6rpPi2VqzeMg/view?usp=sharing">注文用紙</a><a class="bt g" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1VTBuBZWQZcA5AdeKa85CJg0Yzt8-fGde/view?usp=sharing">ネーム・ゼッケン用紙</a><p class="sm">別ウインドウで開きます</p>';
+var d=document.getElementById("dw"),op=function(o){d.hidden=!o;document.getElementById("hb").setAttribute("aria-expanded",o)};
+document.getElementById("hb").onclick=function(){op(true)};document.getElementById("dwx").onclick=function(){op(false)};
+d.onclick=function(e){if(e.target===d)op(false)};
+})();
+</script>
 <main>
 <h1>クラTマガジン自動見積</h1>
 <p class="lead">商品と条件を選ぶと、税込の概算見積が出ます！<br>正式なお見積りはご注文時にスタッフがお知らせいたします。</p>
