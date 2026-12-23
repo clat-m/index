@@ -89,7 +89,7 @@ const K = ["100","110","120","130","140","150","SS","S","M","L","LL","3L","4L","
 const TR = [[10,19,1000,1000,1800],[20,29,800,500,1400],[30,49,600,350,1200],[50,99,550,350,1100],[100,199,450,250,1000]];
 const S = (n, plain, sz, szl, o) => Object.assign({n, t: "std", plain, sz, szl, tiers: TR.map(r => [r[0], r[1], [0,1,2,3].map(i => plain + r[2] + i * r[3]), r[4]])}, o);
 const UR = [["アッシュ",150,"c"],["XXLサイズ",350,"s"],["XXXLサイズ",500,"s"]], X67 = "※6L〜7Lサイズは一部カラーのみ。";
-const OPN = ["通常サイズ","3Lサイズ","ネーム＋番号もしくはネームor番号","3L＋ネーム＋番号もしくはネームor番号"], NTF = "サイズ・ネームも込みの料金です。";
+const OPN = ["通常サイズ","3Lサイズ","ネーム＋番号もしくはネームor番号","3L＋ネーム＋番号もしくはネームor番号"], NTF = "プリント込みの料金です。";
 const DATA = [
 S("ドライTシャツ",500,"100～7L",rg("100","7L"),{"xs":[["3L〜5Lサイズ",100,"s"],["6L〜7Lサイズ",200,"s"],["ミックスカラー",100,"c"]],xn: X67}),
 S("ベースボールシャツ",1200,"S～XXL",rg("S","3L"),{"sur":["ストライプ柄・迷彩柄",300]}),
@@ -168,11 +168,11 @@ const yen = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 const num = id => $(id) ? Math.max(0, parseInt($(id).value, 10) || 0) : 0;
 DATA.forEach(p => { if (p.all) p.tiers.unshift([10, 19, p.tiers[0][2].map(x => x + 600)]); });
 DATA.forEach((p, i) => $("prod").add(new Option(p.n, i)));
-const IMG = "https://clat-m.github.io/index/img/", CAT = "TUUUTTTTPPPPTTLLLLLLLOOOOOOOTUUU", CN = [["", "すべて"], ["T", "Tシャツ"], ["P", "ポロシャツ"], ["U", "ユニフォーム"], ["L", "長袖・パーカ"], ["O", "その他"]];
+const IMG = "https://clat-m.github.io/index/img/", CAT = "TUUUTTTTPPPPTTLLLLLLLOOOOOOOTUUU", GN = {F: [28,29], S: [31,30,1,3,23,24]}, CN = [["", "すべて"], ["F", "ふるプリ"], ["S", "スポーツ"], ["T", "Tシャツ"], ["P", "ポロシャツ"], ["U", "ユニフォーム"], ["L", "長袖・パーカ"], ["O", "その他"]];
 const im = i => IMG + String(+i + 1).padStart(2, "0") + ".jpg";
 $("tabs").innerHTML = CN.map(c => '<button type="button" class="tab" data-c="' + c[0] + '">' + c[1] + '</button>').join("");
 $("grid").innerHTML = DATA.map((p, i) => '<button type="button" class="it" data-i="' + i + '" data-k="' + CAT[i] + '"><img src="' + im(i) + '" alt="" loading="lazy"><b>' + p.n + '</b><small>' + (p.t === "std" ? "無地 " + yen(p.plain) : "プリント込み " + yen(Math.min(...p.tiers.map(t => t[2][0])))) + '〜</small></button>').join("");
-const pkTab = c => { document.querySelectorAll(".tab").forEach(e => e.classList.toggle("on", e.dataset.c === c)); document.querySelectorAll(".it").forEach(e => { e.hidden = !!c && e.dataset.k !== c; }); $("grid").scrollLeft = 0; };
+const pkTab = c => { document.querySelectorAll(".tab").forEach(e => e.classList.toggle("on", e.dataset.c === c)); document.querySelectorAll(".it").forEach((e, i) => { const j = GN[c] ? GN[c].indexOf(i) : -1; e.hidden = GN[c] ? j < 0 : !!c && e.dataset.k !== c; e.style.gridArea = j < 0 ? "" : (j / 3 | 0) + 1 + "/" + (j % 3 + 1); }); $("grid").scrollLeft = 0; };
 function pkOpen(o){ $("pk").hidden = !o; $("psel").hidden = !!o; $("pkh").hidden = !o; if (o){ pkTab(""); document.querySelectorAll(".it").forEach(e => e.classList.toggle("on", e.dataset.i === $("prod").value)); const g = $("grid"), s = g.querySelector(".on"); if (s) g.scrollLeft = s.offsetLeft - g.offsetLeft - 3; } }
 $("tabs").onclick = e => { const t = e.target.closest(".tab"); if (t) pkTab(t.dataset.c); };
 $("grid").onclick = e => { const t = e.target.closest(".it"); if (!t) return; $("prod").value = t.dataset.i; buildForm(); pkOpen(0); $("psel").scrollIntoView({block: "center"}); };
@@ -195,27 +195,26 @@ $("dds").textContent = "割引を使う" + (n ? "（" + n + "件選択中）" : 
 document.addEventListener("input", e => { const t = e.target, k = t.dataset && t.dataset.d; if (!k) return;
 if (k === "w80" || k === "w50") WHEN = t.checked ? +k.slice(1) : 0; else DSC[k] = t.type === "checkbox" ? (t.checked ? 1 : 0) : t.value;
 syncD(t); calc(); });
+const szx = p => p.all ? ["3Lサイズ：+500円"] : (p.xs || []).filter(x => x[2] === "s").map(x => x[0] + "：+" + x[1] + "円");
 function buildForm(){
 const p = DATA[$("prod").value];
 $("plainNote").textContent = (p.t === "std" ? "無地価格：" + p.plain.toLocaleString("ja-JP") + "円\n" : "") + (p.sz ? "サイズ：" + p.sz : "");
 $("pimg").src = im($("prod").value); $("pnm").textContent = p.n;
-let h = "";
+let h = szx(p).join("<br>");
+if (h) h = '<p class="warn" id="szw">' + h + '<br><span class="hint">1枚あたりの追加料金です。概算の金額には含まれていません。</span></p>' + (p.xn ? '<p class="note">' + p.xn + '</p>' : "");
 if (p.t === "std"){
 if (p.sur) h += '<label><input type="checkbox" id="sur">' + p.sur[0] + '（+' + p.sur[1] + '円/枚）</label>';
-if (p.xs) h += '<label>オプション <span class="hint">合計枚数のうち何枚か</span></label><div class="row sm">' + p.xs.map((x, i) => '<div><div class="hint">' + x[0] + '（+' + x[1].toLocaleString("ja-JP") + '円）</div><input id="x' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>').join("") + '</div>' + (p.xn ? '<p class="note">' + p.xn + '</p>' : '');
+const cx = (p.xs || []).map((x, i) => x[2] === "c" ? '<div><div class="hint">' + x[0] + '（+' + x[1] + '円）</div><input id="x' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>' : "").join("");
+if (cx) h += '<label>オプション <span class="hint">合計枚数のうち何枚か</span></label><div class="row sm">' + cx + '</div>';
 h += printUI();
 } else {
-h += '<label>内訳 <span class="hint">' + (p.all ? '3Lサイズなどを入れると、注文枚数が増えます' : '合計枚数の内訳を入れてください') + '</span></label><div class="row">' +
-p.opts.map((o,i)=> i === 0
-? '<div><div class="hint">' + o + (p.all ? '' : '（残り全部）') + '</div><input id="o0" disabled></div>'
-: '<div><div class="hint">' + o + '</div><input id="o' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>').join("") + '</div>';
-if (p.all) h += '<label><input type="checkbox" id="allname">ネーム＋番号もしくはネームor番号：すべて</label>';
-if (p.all) h += '<p class="note">1枚でも背ネーム・背番号が入る場合は、全枚数がネーム＋番号もしくはネームor番号の単価になります。3Lサイズなどの枚数は、注文枚数に追加されます。</p>';
+if (p.all) h += '<label><input type="checkbox" id="allname">ネーム＋番号もしくはネームor番号を入れる</label><p class="note">1枚でも背ネーム・背番号が入る場合は、全枚数がこの単価になります。</p>';
+else h += '<label>内訳 <span class="hint">合計枚数の内訳を入れてください</span></label><div class="row">' +
+p.opts.map((o,i)=> '<div><div class="hint">' + o + (i ? '' : '（残り全部）') + '</div><input id="u' + i + '"' + (i ? ' type="number" inputmode="numeric" min="0" value="0"' : ' disabled') + '></div>').join("") + '</div>';
 if (p.note) h += '<p class="note">' + p.note + '</p>';
 }
 $("dyn").innerHTML = h;
 if ($("colors")){ $("colors").innerHTML = ""; addColor(); }
-if (p.all) [1, 2, 3].forEach(i => { const e = $("o" + i); e.dataset.v = 0; e.addEventListener("input", () => { const n = num("o" + i), d = n - (+e.dataset.v); e.dataset.v = n; if (d) $("qty").value = num("qty") + d; }); });
 $("dyn").querySelectorAll("input,select").forEach(e => e.addEventListener("input", calc));
 calc();
 }
@@ -236,7 +235,7 @@ $("tbl").innerHTML = h;
 $("tblNote").textContent = t ? "プリント料金（" + t[0] + "〜" + t[1] + "枚）：1色目 +" + (t[2][0] - p.plain).toLocaleString("ja-JP") + "円、2色目から1色ごと +" + (t[2][1] - t[2][0]).toLocaleString("ja-JP") + "円（5色以上も同じ）。前・背中・袖の色を合計して数えます。" : "";
 }
 const upPs = () => PLACES.forEach((q, i) => { const e = $("ps" + i); if (!e) return; const c = pv(q[0]), m = pv(q[1]); e.textContent = (c === "0" ? "なし" : c === "F" ? "フルカラー" : c + "色") + (m !== "0" ? "＋" + NMLAB[m] : ""); e.className = "ps" + (c !== "0" || m !== "0" ? " on" : ""); });
-const stEnc = () => { const p = DATA[$("prod").value]; return enc({p: +$("prod").value, q: num("qty"), v: ["pf","pb","pr","pl","nf","nb","nr","nl"].map(pv), x: (p.xs || []).map((_, i) => num("x" + i)), s: $("sur") && $("sur").checked ? 1 : 0, o: [1, 2, 3].map(i => num("o" + i)), a: $("allname") && $("allname").checked ? 1 : 0, w: WHEN, d: DSC}); };
+const stEnc = () => { const p = DATA[$("prod").value]; return enc({p: +$("prod").value, q: num("qty"), v: ["pf","pb","pr","pl","nf","nb","nr","nl"].map(pv), x: (p.xs || []).map((_, i) => num("x" + i)), s: $("sur") && $("sur").checked ? 1 : 0, o: [1, 2, 3].map(i => num("u" + i)), a: $("allname") && $("allname").checked ? 1 : 0, w: WHEN, d: DSC}); };
 function calc(){
 const p = DATA[$("prod").value], qty = num("qty"), out = $("o1"), o2 = $("o2");
 LAST = null; eW = 0; depUpd(); o2.innerHTML = ""; $("ddw").hidden = true;
@@ -268,9 +267,8 @@ nms.push({lab: q[2].replace("（むね側）", "") + "の" + NMLAB[sel] + (q[3] 
 });
 $("psum").textContent = (fullN || cols) ? "合計 " + (cols ? cols + "色分" : "") + (fullN && cols ? "＋" : "") + (fullN ? "フルカラー" + fullN + "か所" : "") : "";
 if (!fullN && !cols && !nms.length){ out.innerHTML = '<p class="msg">プリントする場所と色数を選んでください。</p>'; sumSizes(); return; }
-const xs = (p.xs || []).map((x, i) => ({lab: x[0], fee: x[1], kind: x[2], n: num("x" + i)}));
-const sizeSum = xs.filter(x => x.kind === "s").reduce((a, x) => a + x.n, 0);
-if (sizeSum > qty || xs.some(x => x.n > qty) || nms.some(x => x.n > qty)){ out.innerHTML = '<p class="msg">オプションの枚数が注文枚数を超えています。</p>'; sumSizes(); return; }
+const xs = (p.xs || []).map((x, i) => ({lab: x[0], fee: x[1], n: num("x" + i)}));
+if (xs.some(x => x.n > qty) || nms.some(x => x.n > qty)){ out.innerHTML = '<p class="msg">オプションの枚数が注文枚数を超えています。</p>'; sumSizes(); return; }
 const base = p.plain + fullN * t[3] + (cols ? t[2][0] - p.plain + (cols - 1) * (t[2][1] - t[2][0]) : 0);
 const gross = base * qty + sur * qty + xs.reduce((a, x) => a + x.n * x.fee, 0) + nms.reduce((a, x) => a + x.n * x.fee, 0);
 if (disc && gross < 10000){ dmsg.push("超早割・早割は、合計金額1万円以上が条件のため適用されません。"); disc = 0; }
@@ -287,22 +285,18 @@ if (mp) rows.push(["みんな割（" + qty + "枚 × -" + mp + "円）", -mp * q
 xs.forEach(x => { if (x.n) rows.push([x.lab + "（" + x.n + "枚）", x.n * x.fee, 2]); });
 nms.forEach(x => { if (x.n) rows.push([x.lab + "（" + x.n + "枚 × " + yen(x.fee) + "）", x.n * x.fee, 1]); });
 let forced = 0; const singles = [];
-const sg = xs.filter(x => x.kind === "s" && x.n);
-if (sg.length && sizeSum === qty) forced += Math.min.apply(null, sg.map(x => x.fee)); else sg.forEach(x => singles.push(x.fee));
-xs.filter(x => x.kind === "c" && x.n).forEach(x => { if (x.n === qty) forced += x.fee; else singles.push(x.fee); });
+xs.filter(x => x.n).forEach(x => { if (x.n === qty) forced += x.fee; else singles.push(x.fee); });
 nms.filter(x => x.n).forEach(x => { if (x.n === qty) forced += x.fee; else singles.push(x.fee); });
 freeV = base - disc - mp + sur + forced + Math.max.apply(null, [0].concat(singles));
 } else {
-let rest = qty, cnt = [];
-for (let i = 1; i < p.opts.length; i++){
-if (p.all && i >= 2){ $("o" + i).disabled = allN; if (allN){ $("o" + i).value = 0; $("o" + i).dataset.v = 0; } }
-cnt[i] = (allN && i >= 2) ? 0 : num("o" + i); rest -= cnt[i];
-}
+let rest = qty; const cnt = [], prc = t[2];
+if (p.all){ cnt[allN ? 2 : 0] = qty; }
+else {
+for (let i = 1; i < p.opts.length; i++) rest -= cnt[i] = num("u" + i);
 if (rest < 0){ out.innerHTML = '<p class="msg">内訳の枚数が注文枚数を超えています。</p>'; sumSizes(); return; }
-cnt[0] = rest; $("o0").value = rest;
-const prc = t[2].slice(), lab = p.opts.slice();
-if (p.all && (allN || cnt[2] + cnt[3] > 0)){ prc[0] = t[2][2]; prc[1] = t[2][3]; lab[0] = "通常サイズ（ネーム＋番号もしくはネームor番号）"; lab[1] = "3Lサイズ（ネーム＋番号もしくはネームor番号）"; }
-p.opts.forEach((o,i) => { if (cnt[i]) rows.push([lab[i] + "（" + cnt[i] + "枚 × " + yen(prc[i]) + "）", cnt[i] * prc[i]]); });
+cnt[0] = rest; $("u0").value = rest;
+}
+p.opts.forEach((o,i) => { if (cnt[i]) rows.push([o + "（" + cnt[i] + "枚 × " + yen(prc[i]) + "）", cnt[i] * prc[i]]); });
 freeV = Math.max(0, ...prc.filter((x, i) => cnt[i] > 0));
 }
 if (tot >= 26 && freeV > 0) rows.push(["26枚以上のご注文：1枚分無料（最も高い1枚）", -freeV, p.t === "std" ? 2 : void 0]);
@@ -314,14 +308,14 @@ LAST = {pn: p.n, sz: p.szl, q: tot, r: rows, t: total, w: String(eW), pl: rows.f
 $("osum").innerHTML = "見積：" + esc(p.n) + "／" + tot + "枚／概算 " + yen(total) + "（税込）"; sumSizes();
 const msg = "【クラTマガジン】見積の問い合わせ\n商品：" + p.n + "\n枚数：" + tot + "枚\n" +
 rows.map(r => "・" + r[0] + "：" + (r[1] < 0 ? "-" : "") + yen(Math.abs(r[1]))).join("\n") +
-"\n概算合計（税込）：" + yen(total) + "\n※自動見積の概算です。";
+"\n概算合計（税込）：" + yen(total) + "\n※自動見積の概算です。" + (szx(p)[0] ? "サイズの追加料金は含みません。" : "");
 const tr = r => '<tr><td>' + r[0] + '</td><td>' + (r[1] < 0 ? "-" : "") + yen(Math.abs(r[1])) + '</td></tr>';
 const orderBtn = "";
 const lineBtn = '<a class="btn" target="_blank" rel="noopener" href="https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg) + '">この内容で問い合わせる（LINE）</a>' +
 '<p class="note">LINEが開き、見積内容が入力された状態になります。送信ボタンを押すと送られます。</p>';
 out.innerHTML = '<p class="total">' + yen(total) + '</p><p class="per">税込 ／ 1枚あたり平均 ' + yen(total / tot) + '</p>' + selHtml;
 o2.innerHTML = (tot >= 26 ? WARN : '') +
-'<table>' + (p.t === "std" ? [0, 1, 2].map(g => { const a = rows.filter(r => r[2] === g); return a.length ? '<tr><th colspan="2" class="gh">' + ["プリント代（色数で決まる料金）", "ネーム・ゼッケン代（色数とは別料金）", "サイズ加算・割引など"][g] + '</th></tr>' + a.map(tr).join("") : ""; }).join("") : rows.map(tr).join("")) + '</table><p class="note">通常インクの場合の金額になります。特殊インクをご使用の場合は別途料金がかかります。</p>' +
+'<table>' + (p.t === "std" ? [0, 1, 2].map(g => { const a = rows.filter(r => r[2] === g); return a.length ? '<tr><th colspan="2" class="gh">' + ["プリント代（色数で決まる料金）", "ネーム・ゼッケン代（色数とは別料金）", "オプション・割引など"][g] + '</th></tr>' + a.map(tr).join("") : ""; }).join("") : rows.map(tr).join("")) + '</table><p class="note">通常インクの場合の金額になります。特殊インクをご使用の場合は別途料金がかかります。</p>' +
 dmsg.map(m => '<p class="warn" style="font-size:.8rem">' + m + '</p>').join("") + (DSC.a ? '<p class="note">メディアぷらす：商品到着後1週間以内に写真・動画を送ると1枚分無料です（スタッフが後ほど適用します）。</p>' : '') + orderBtn + lineBtn;
 }
 
@@ -465,7 +459,7 @@ const p = DATA[$("prod").value], w = whenV(), day = new Date().toISOString().sli
 const base = SHEET_URL || location.href.split("#")[0], ok = !/studioiframesandbox/.test(base);
 const cs = c.map(r => r.c + " " + Object.keys(r.s).map(z => sl(z) + ":" + r.s[z]).join(" ")).join(" / ");
 const z = {p: p.n, sz: p.szl, q: sum, t: LAST ? LAST.t : null, w: w, d: day, c: c.map(r => [r.c, r.s]), f: f, e: diff ? LAST.q : 0};
-let msg = "【クラTマガジン】ご注文\n" + (ok ? "▼注文書（スタッフ用）\n" + base + "#o=" + enc(z) + "\n\n" : "") + "学校名：" + f.school + "（" + (f.cls || "") + "）\n代表者：" + f.rep + "　携帯：" + f.mob + "\n商品：" + p.n + "／" + sum + "枚" + (LAST ? "　概算：" + yen(LAST.t) + (diff ? "（見積時の" + LAST.q + "枚での金額）" : "") : "　概算：見積りなし") + (LAST && LAST.pl ? "\nプリント内容：" + LAST.pl : "") +
+let msg = "【クラTマガジン】ご注文\n" + (ok ? "▼注文書（スタッフ用）\n" + base + "#o=" + enc(z) + "\n\n" : "") + "学校名：" + f.school + "（" + (f.cls || "") + "）\n代表者：" + f.rep + "　携帯：" + f.mob + "\n商品：" + p.n + "／" + sum + "枚" + (LAST ? "　概算：" + yen(LAST.t) + (diff ? "（見積時の" + LAST.q + "枚での金額）" : "") + (szx(p)[0] ? "\n※サイズの追加料金は概算に含みません（" + szx(p).join("、") + "）" : "") : "　概算：見積りなし") + (LAST && LAST.pl ? "\nプリント内容：" + LAST.pl : "") +
 "\nお届け希望：" + (f.asap ? "出来上がり次第OK" : (fmtD(f.want) || "未入力")) + "\nご使用日：" + (fmtD(f.use) || "未入力") + "\nカラー・サイズ：" + cs;
 const skip = ["school", "cls", "rep", "mob", "want", "use", "asap"];
 msg += (diff ? "\n※注文内容の枚数（" + sum + "枚）が見積りの枚数（" + LAST.q + "枚）と異なります。注文内容の枚数で進めます。" : "") + (c.length > 3 ? "\n※商品カラーが" + c.length + "色のため、注文用紙は別紙で作成されます。" : "") + "\n" + Object.keys(f).filter(k => skip.indexOf(k) < 0).map(k => LBL[k] + "：" + val(f[k])).join("\n").replace(/\n*$/, "") + "\n\n【このまま送信してください】";
@@ -490,7 +484,7 @@ $("prod").value = z.p; buildForm(); pkOpen(0); $("qty").value = z.q;
 ["pf", "pb", "pr", "pl", "nf", "nb", "nr", "nl"].forEach((n, i) => { const e = document.querySelector('input[name="' + n + '"][value="' + z.v[i] + '"]'); if (e) e.checked = true; });
 (z.x || []).forEach((n, i) => { if ($("x" + i)) $("x" + i).value = n; });
 if ($("sur")) $("sur").checked = !!z.s;
-[1, 2, 3].forEach(i => { const e = $("o" + i); if (e){ e.value = (z.o || [])[i - 1] || 0; e.dataset.v = e.value; } });
+[1, 2, 3].forEach(i => { const e = $("u" + i); if (e){ e.value = (z.o || [])[i - 1] || 0; } });
 if ($("allname")) $("allname").checked = !!z.a;
 WHEN = z.w || 0; Object.keys(DSC).forEach(k => delete DSC[k]); Object.assign(DSC, z.d || {});
 calc(); syncD();

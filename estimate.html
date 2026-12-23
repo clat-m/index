@@ -7,6 +7,7 @@
 <style>:root{--bg:#fff;--card:#fff;--ink:#333;--sub:#66665f;--line:#e5dfe0;--acc:#e7364a;--accsoft:#fff0f2;--warn:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.6}main{max-width:560px;width:auto;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.35rem;margin:0 0 4px}.lead{color:var(--sub);font-size:.9rem;margin:0 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);padding:16px;margin-bottom:14px}label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}label:first-child{margin-top:0}.hint{font-weight:400;color:var(--sub);font-size:.8rem}input,select,textarea{width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}input[type=checkbox]{width:auto;margin-right:8px}input[type=checkbox],input[type=radio]{accent-color:var(--acc)}input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.result{border:2px solid var(--acc);background:var(--accsoft)}.total{font-size:2.1rem;font-weight:800;color:var(--acc);margin:0;line-height:1.2}.per{color:var(--sub);margin:0 0 10px;font-size:.92rem}table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}.msg{color:var(--warn);font-weight:700;margin:0}.warn{color:#d92d20;font-weight:700;font-size:.9rem;margin:10px 0}.btn{display:block;text-align:center;background:#06c755;color:#fff;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}textarea{min-height:76px;resize:vertical}.blue{background:var(--acc);border:0;width:100%;font:inherit;font-weight:700;cursor:pointer}.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sizes input{padding:8px 6px;text-align:center}.sizes .hint{text-align:center}.sec{font-size:1rem;margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--line)}.opts{display:flex;flex-wrap:wrap;gap:2px 14px}.opts label{font-weight:400;margin:2px 0;display:inline-flex;align-items:center}label.opts{font-weight:400;display:flex;align-items:center;margin:10px 0}input[type=radio]{width:auto;margin-right:6px}details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}summary{font-weight:700;cursor:pointer}.add{background:none;border:1px dashed var(--acc);color:var(--acc);border-radius:10px;padding:8px 12px;margin-top:8px;font:inherit;cursor:pointer}.crow{margin-bottom:10px}.note{color:var(--sub);font-size:.78rem;margin:8px 0 0}.shp{fill:var(--bg);stroke:var(--sub);stroke-width:1.5}.nk{fill:none;stroke:var(--sub);stroke-width:1.5}.hl{fill:var(--acc);opacity:.55}.chips{display:flex;flex-wrap:wrap;gap:6px}label.chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;min-height:50px;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-weight:400;font-size:.82rem;cursor:pointer;background:var(--bg)}label.chip input{position:absolute;opacity:0;pointer-events:none}label.chip:has(input:checked){border-color:var(--acc);background:var(--accsoft);font-weight:700}label.chip:has(input:focus-visible){outline:2px solid var(--acc)}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 1px;border:1px solid var(--line)}.dot.full{background:conic-gradient(#e7364a,#f5c400,#32b156,#1d2088,#aa62c8,#e7364a)}.dots{min-height:14px;line-height:1}.tbl{width:100%;table-layout:fixed;font-size:.72rem}.tbl th,.tbl td{padding:7px 1px;border:1px solid var(--line);text-align:center}.tbl th{background:var(--accsoft);text-align:center}.tbl td:first-child{text-align:center;font-weight:700}.tbl th:first-child{width:25%}.tbl tr.on td{background:var(--accsoft);font-weight:700}.tbl td.pick{outline:2px solid var(--acc);outline-offset:-2px}.sel{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:.85rem}.sel text{fill:var(--ink);font-weight:700;text-anchor:middle}.gh{text-align:left;font-size:.78rem;color:var(--sub);padding:8px 0 2px;border-top:1px solid var(--line)}.row.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sm input{padding:6px 8px;font-size:15px}.sm .hint{font-size:.7rem;line-height:1.3}#tblBox{display:none!important}
 .pd{padding:0 12px;margin:8px 0;border-radius:12px}.pd>summary{display:flex;align-items:center;gap:12px;min-height:60px;list-style:none;padding:6px 0}.pd>summary::-webkit-details-marker{display:none}.pd>summary:after{content:"▾";color:var(--sub);font-size:1.1rem}.pd[open]>summary:after{content:"▴"}.pd svg{flex:0 0 52px;width:52px;height:52px}.pd .ttl{font-weight:700;font-size:.95rem;flex:1}.ps{font-size:.8rem;color:var(--sub);text-align:right}.ps.on{color:var(--acc);font-weight:700}.pb{padding:2px 0 12px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.tab{flex:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font:inherit;font-size:.8rem;background:var(--bg);color:var(--ink);cursor:pointer}.tab.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.grid{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:30%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px}.it{scroll-snap-align:start}.it{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font:inherit;color:var(--ink);cursor:pointer}.it img{width:100%;aspect-ratio:1;object-fit:contain}.it b{font-size:.72rem;padding:4px 6px 0;line-height:1.3}.it small{font-size:.66rem;color:var(--sub);padding:0 6px 6px}.it.on{border:2px solid var(--acc);box-shadow:0 0 0 3px var(--accsoft)}.it.on:after{content:"✓";position:absolute;top:4px;right:4px;width:20px;height:20px;font-size:.75rem;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}.psel{display:flex;gap:12px;align-items:center;border:2px solid var(--acc);background:var(--accsoft);border-radius:12px;padding:8px}.psel img{width:72px;height:72px;border-radius:8px;object-fit:contain;background:#fff;flex:none}.psel div{flex:1;min-width:0}.psel .note{margin:2px 0 0;white-space:pre-line}.chg{flex:none;font:inherit;font-size:.8rem;color:var(--acc);font-weight:700;border:1.5px solid var(--acc);border-radius:99px;padding:4px 12px;background:#fff;cursor:pointer}.it[hidden],.psel[hidden],#pk[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.grid{scrollbar-width:auto;scroll-snap-type:none;padding-bottom:10px}.grid::-webkit-scrollbar{height:12px}.grid::-webkit-scrollbar-track{background:var(--accsoft);border-radius:9px}.grid::-webkit-scrollbar-thumb{background:var(--acc);border-radius:9px}.tabs{flex-wrap:wrap}}
 .dd{background:var(--card);margin:12px 0}.df{margin:0 0 8px 26px}.df label{margin:6px 0 4px}
 </style>
 </head>
@@ -45,7 +46,7 @@ d.onclick=function(e){if(e.target===d)op(false)};
 <h1>クラTマガジン自動見積</h1>
 <p class="lead">商品と条件を選ぶと、税込の概算見積が出ます！<br>正式なお見積りはご注文時にスタッフがお知らせいたします。</p>
 <div class="card">
-<label>商品 <span class="hint" id="pkh">タップで選択・横にスワイプで他の商品</span></label>
+<label>商品 <span class="hint" id="pkh">選んでください・横に動かすと他の商品</span></label>
 <select id="prod" hidden></select>
 <div class="psel" id="psel" hidden><img id="pimg" alt=""><div><b id="pnm"></b><p class="note" id="plainNote"></p></div><button type="button" class="chg" onclick="pkOpen(1);$('pk').scrollIntoView()">変更</button></div>
 <div id="pk"><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
@@ -67,7 +68,7 @@ const K=["100","110","120","130","140","150","SS","S","M","L","LL","3L","4L","5L
 const TR=[[10,19,1000,1000,1800],[20,29,800,500,1400],[30,49,600,350,1200],[50,99,550,350,1100],[100,199,450,250,1000]];
 const S=(n,plain,sz,szl,o)=>Object.assign({n,t:"std",plain,sz,szl,tiers:TR.map(r=>[r[0],r[1],[0,1,2,3].map(i=>plain + r[2]+ i*r[3]),r[4]])},o);
 const UR=[["アッシュ",150,"c"],["XXLサイズ",350,"s"],["XXXLサイズ",500,"s"]],X67="※6L〜7Lサイズは一部カラーのみ。";
-const OPN=["通常サイズ","3Lサイズ","ネーム＋番号もしくはネームor番号","3L＋ネーム＋番号もしくはネームor番号"],NTF="サイズ・ネームも込みの料金です。";
+const OPN=["通常サイズ","3Lサイズ","ネーム＋番号もしくはネームor番号","3L＋ネーム＋番号もしくはネームor番号"],NTF="プリント込みの料金です。";
 const DATA=[
 S("ドライTシャツ",500,"100～7L",rg("100","7L"),{"xs":[["3L〜5Lサイズ",100,"s"],["6L〜7Lサイズ",200,"s"],["ミックスカラー",100,"c"]],xn:X67}),
 S("ベースボールシャツ",1200,"S～XXL",rg("S","3L"),{"sur":["ストライプ柄・迷彩柄",300]}),
@@ -143,14 +144,15 @@ const yen=n=>"¥" + Math.round(n).toLocaleString("ja-JP");
 const num=id=>$(id)?Math.max(0,parseInt($(id).value,10)||0):0;
 DATA.forEach(p=>{if(p.all)p.tiers.unshift([10,19,p.tiers[0][2].map(x=>x + 600)]);});
 DATA.forEach((p,i)=>$("prod").add(new Option(p.n,i)));
-const IMG="https://clat-m.github.io/index/img/",CAT="TUUUTTTTPPPPTTLLLLLLLOOOOOOOTUUU",CN=[["","すべて"],["T","Tシャツ"],["P","ポロシャツ"],["U","ユニフォーム"],["L","長袖・パーカ"],["O","その他"]];
+const IMG="https://clat-m.github.io/index/img/",CAT="TUUUTTTTPPPPTTLLLLLLLOOOOOOOTUUU",GN={F:[28,29],S:[31,30,1,3,23,24]},CN=[["","すべて"],["F","ふるプリ"],["S","スポーツ"],["T","Tシャツ"],["P","ポロシャツ"],["U","ユニフォーム"],["L","長袖・パーカ"],["O","その他"]];
 const im=i=>IMG + String(+i + 1).padStart(2,"0")+ ".jpg";
 $("tabs").innerHTML=CN.map(c=>'<button type="button" class="tab" data-c="' + c[0]+ '">' + c[1]+ '</button>').join("");
 $("grid").innerHTML=DATA.map((p,i)=>'<button type="button" class="it" data-i="' + i + '" data-k="' + CAT[i]+ '"><img src="' + im(i)+ '" alt="" loading="lazy"><b>' + p.n + '</b><small>' +(p.t==="std"?"無地 " + yen(p.plain):"プリント込み " + yen(Math.min(...p.tiers.map(t=>t[2][0]))))+ '〜</small></button>').join("");
-const pkTab=c=>{document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".it").forEach(e=>{e.hidden=!!c&&e.dataset.k!==c;});$("grid").scrollLeft=0;};
+const pkTab=c=>{document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".it").forEach((e,i)=>{const j=GN[c]?GN[c].indexOf(i):-1;e.hidden=GN[c]?j<0:!!c&&e.dataset.k!==c;e.style.gridArea=j<0?"":(j / 3|0)+ 1 + "/" +(j % 3 + 1);});$("grid").scrollLeft=0;};
 function pkOpen(o){$("pk").hidden=!o;$("psel").hidden=!!o;$("pkh").hidden=!o;if(o){pkTab("");document.querySelectorAll(".it").forEach(e=>e.classList.toggle("on",e.dataset.i===$("prod").value));const g=$("grid"),s=g.querySelector(".on");if(s)g.scrollLeft=s.offsetLeft - g.offsetLeft - 3;}}
 $("tabs").onclick=e=>{const t=e.target.closest(".tab");if(t)pkTab(t.dataset.c);};
 $("grid").onclick=e=>{const t=e.target.closest(".it");if(!t)return;$("prod").value=t.dataset.i;buildForm();pkOpen(0);$("psel").scrollIntoView({block:"center"});};
+const WH='<label class="opts"><input type="checkbox" data-d="w80">超早割（納期の20日前まで）-80円/枚</label><label class="opts"><input type="checkbox" data-d="w50">早割（納期の14日前まで）-50円/枚</label><div class="hint" style="margin:0 0 6px 26px">超早割と早割は、どちらか一方です。</div>';
 const dscHtml=o=>DK.map(d=>{const k=d[0],n=d[1].replace("#","");
 let x='<label class="opts"><input type="checkbox" data-d="' + k + '">' + n + '</label><div class="df" data-f="' + k + '" hidden>';
 if(k==="m")x +='<p class="note" style="margin:0">お届け希望日の14日以上前に、他のクラスと同時に注文する場合の割引です（2クラス20円／3クラス30円／4クラス40円／5クラス以上50円、いずれも1枚あたり）。1クラス1万円以上が条件です。</p><label>同時に注文するクラス数</label><input type="number" inputmode="numeric" min="2" data-d="mv" placeholder="例：3">' +(o?'<label>同時に注文するクラス（学年・組）</label><input type="text" data-d="mn" placeholder="例：2-1、2-2、2-3">':'');
@@ -169,26 +171,25 @@ $("dds").textContent="割引を使う" +(n?"（" + n + "件選択中）":"");
 document.addEventListener("input",e=>{const t=e.target,k=t.dataset&&t.dataset.d;if(!k)return;
 if(k==="w80"||k==="w50")WHEN=t.checked?+k.slice(1):0;else DSC[k]=t.type==="checkbox"?(t.checked?1:0):t.value;
 syncD(t);calc();});
+const szx=p=>p.all?["3Lサイズ：+500円"]:(p.xs||[]).filter(x=>x[2]==="s").map(x=>x[0]+ "：+" + x[1]+ "円");
 function buildForm(){
 const p=DATA[$("prod").value];
 $("plainNote").textContent=(p.t==="std"?"無地価格：" + p.plain.toLocaleString("ja-JP")+ "円\n":"")+(p.sz?"サイズ：" + p.sz:"");
 $("pimg").src=im($("prod").value);$("pnm").textContent=p.n;
-let h="";
+let h=szx(p).join("<br>");
+if(h)h='<p class="warn" id="szw">' + h + '<br><span class="hint">1枚あたりの追加料金です。概算の金額には含まれていません。</span></p>' +(p.xn?'<p class="note">' + p.xn + '</p>':"");
 if(p.t==="std"){
 if(p.sur)h +='<label><input type="checkbox" id="sur">' + p.sur[0]+ '（+' + p.sur[1]+ '円/枚）</label>';
-if(p.xs)h +='<label>オプション <span class="hint">合計枚数のうち何枚か</span></label><div class="row sm">' + p.xs.map((x,i)=>'<div><div class="hint">' + x[0]+ '（+' + x[1].toLocaleString("ja-JP")+ '円）</div><input id="x' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>').join("")+ '</div>' +(p.xn?'<p class="note">' + p.xn + '</p>':'');
+const cx=(p.xs||[]).map((x,i)=>x[2]==="c"?'<div><div class="hint">' + x[0]+ '（+' + x[1]+ '円）</div><input id="x' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>':"").join("");
+if(cx)h +='<label>オプション <span class="hint">合計枚数のうち何枚か</span></label><div class="row sm">' + cx + '</div>';
 h +=printUI();
 }else{
-h +='<label>内訳 <span class="hint">' +(p.all?'3Lサイズなどを入れると、注文枚数が増えます':'合計枚数の内訳を入れてください')+ '</span></label><div class="row">' +
-p.opts.map((o,i)=>i===0
-?'<div><div class="hint">' + o +(p.all?'':'（残り全部）')+ '</div><input id="o0" disabled></div>'
-:'<div><div class="hint">' + o + '</div><input id="o' + i + '" type="number" inputmode="numeric" min="0" value="0"></div>').join("")+ '</div>';
-if(p.all)h +='<label><input type="checkbox" id="allname">ネーム＋番号もしくはネームor番号：すべて</label>';
-if(p.all)h +='<p class="note">1枚でも背ネーム・背番号が入る場合は、全枚数がネーム＋番号もしくはネームor番号の単価になります。3Lサイズなどの枚数は、注文枚数に追加されます。</p>';
+if(p.all)h +='<label><input type="checkbox" id="allname">ネーム＋番号もしくはネームor番号を入れる</label><p class="note">1枚でも背ネーム・背番号が入る場合は、全枚数がこの単価になります。</p>';
+else h +='<label>内訳 <span class="hint">合計枚数の内訳を入れてください</span></label><div class="row">' +
+p.opts.map((o,i)=>'<div><div class="hint">' + o +(i?'':'（残り全部）')+ '</div><input id="u' + i + '"' +(i?' type="number" inputmode="numeric" min="0" value="0"':' disabled')+ '></div>').join("")+ '</div>';
 if(p.note)h +='<p class="note">' + p.note + '</p>';
 }
 $("dyn").innerHTML=h;
-if(p.all)[1,2,3].forEach(i=>{const e=$("o" + i);e.dataset.v=0;e.addEventListener("input",()=>{const n=num("o" + i),d=n -(+e.dataset.v);e.dataset.v=n;if(d)$("qty").value=num("qty")+ d;});});
 $("dyn").querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
 calc();
 }
@@ -209,7 +210,7 @@ $("tbl").innerHTML=h;
 $("tblNote").textContent=t?"プリント料金（" + t[0]+ "〜" + t[1]+ "枚）：1色目 +" +(t[2][0]- p.plain).toLocaleString("ja-JP")+ "円、2色目から1色ごと +" +(t[2][1]- t[2][0]).toLocaleString("ja-JP")+ "円（5色以上も同じ）。前・背中・袖の色を合計して数えます。":"";
 }
 const upPs=()=>PLACES.forEach((q,i)=>{const e=$("ps" + i);if(!e)return;const c=pv(q[0]),m=pv(q[1]);e.textContent=(c==="0"?"なし":c==="F"?"フルカラー":c + "色")+(m!=="0"?"＋" + NMLAB[m]:"");e.className="ps" +(c!=="0"||m!=="0"?" on":"");});
-const stEnc=()=>{const p=DATA[$("prod").value];return enc({p:+$("prod").value,q:num("qty"),v:["pf","pb","pr","pl","nf","nb","nr","nl"].map(pv),x:(p.xs||[]).map((_,i)=>num("x" + i)),s:$("sur")&&$("sur").checked?1:0,o:[1,2,3].map(i=>num("o" + i)),a:$("allname")&&$("allname").checked?1:0,w:WHEN,d:DSC});};
+const stEnc=()=>{const p=DATA[$("prod").value];return enc({p:+$("prod").value,q:num("qty"),v:["pf","pb","pr","pl","nf","nb","nr","nl"].map(pv),x:(p.xs||[]).map((_,i)=>num("x" + i)),s:$("sur")&&$("sur").checked?1:0,o:[1,2,3].map(i=>num("u" + i)),a:$("allname")&&$("allname").checked?1:0,w:WHEN,d:DSC});};
 function calc(){
 const p=DATA[$("prod").value],qty=num("qty"),out=$("o1"),o2=$("o2");
 LAST=null;eW=0;o2.innerHTML="";$("ddw").hidden=true;
@@ -224,7 +225,7 @@ out.innerHTML='<p class="msg">この枚数の場合はお問い合わせくだ�
 return;
 }
 $("ddw").hidden=false;$("ew").hidden=p.t!=="std";
-$("ew").innerHTML=p.t==="std"?'<label class="opts"><input type="checkbox" data-d="w80">超早割（納期の20日前まで）-80円/枚</label><label class="opts"><input type="checkbox" data-d="w50">早割（納期の14日前まで）-50円/枚</label><div class="hint" style="margin:0 0 6px 26px">超早割と早割は、どちらか一方です。</div>':"";
+$("ew").innerHTML=p.t==="std"?WH:"";
 if(!$("dsc").firstChild)$("dsc").innerHTML=dscHtml(0);
 syncD();
 let rows=[],freeV=0,selHtml="",dmsg=[],mp=0;
@@ -239,9 +240,8 @@ nms.push({lab:q[2].replace("（むね側）","")+ "の" + NMLAB[sel]+(q[3]==="sr
 });
 $("psum").textContent=(fullN||cols)?"合計 " +(cols?cols + "色分":"")+(fullN&&cols?"＋":"")+(fullN?"フルカラー" + fullN + "か所":""):"";
 if(!fullN&&!cols&&!nms.length){out.innerHTML='<p class="msg">プリントする場所と色数を選んでください。</p>';return;}
-const xs=(p.xs||[]).map((x,i)=>({lab:x[0],fee:x[1],kind:x[2],n:num("x" + i)}));
-const sizeSum=xs.filter(x=>x.kind==="s").reduce((a,x)=>a + x.n,0);
-if(sizeSum>qty||xs.some(x=>x.n>qty)||nms.some(x=>x.n>qty)){out.innerHTML='<p class="msg">オプションの枚数が注文枚数を超えています。</p>';return;}
+const xs=(p.xs||[]).map((x,i)=>({lab:x[0],fee:x[1],n:num("x" + i)}));
+if(xs.some(x=>x.n>qty)||nms.some(x=>x.n>qty)){out.innerHTML='<p class="msg">オプションの枚数が注文枚数を超えています。</p>';return;}
 const base=p.plain + fullN*t[3]+(cols?t[2][0]- p.plain +(cols - 1)*(t[2][1]- t[2][0]):0);
 const gross=base*qty + sur*qty + xs.reduce((a,x)=>a + x.n*x.fee,0)+ nms.reduce((a,x)=>a + x.n*x.fee,0);
 if(disc&&gross<10000){dmsg.push("超早割・早割は、合計金額1万円以上が条件のため適用されません。");disc=0;}
@@ -258,22 +258,18 @@ if(mp)rows.push(["みんな割（" + qty + "枚 × -" + mp + "円）",-mp*qty,2]
 xs.forEach(x=>{if(x.n)rows.push([x.lab + "（" + x.n + "枚）",x.n*x.fee,2]);});
 nms.forEach(x=>{if(x.n)rows.push([x.lab + "（" + x.n + "枚 × " + yen(x.fee)+ "）",x.n*x.fee,1]);});
 let forced=0;const singles=[];
-const sg=xs.filter(x=>x.kind==="s"&&x.n);
-if(sg.length&&sizeSum===qty)forced +=Math.min.apply(null,sg.map(x=>x.fee));else sg.forEach(x=>singles.push(x.fee));
-xs.filter(x=>x.kind==="c"&&x.n).forEach(x=>{if(x.n===qty)forced +=x.fee;else singles.push(x.fee);});
+xs.filter(x=>x.n).forEach(x=>{if(x.n===qty)forced +=x.fee;else singles.push(x.fee);});
 nms.filter(x=>x.n).forEach(x=>{if(x.n===qty)forced +=x.fee;else singles.push(x.fee);});
 freeV=base - disc - mp + sur + forced + Math.max.apply(null,[0].concat(singles));
 }else{
-let rest=qty,cnt=[];
-for(let i=1;i<p.opts.length;i++){
-if(p.all&&i>=2){$("o" + i).disabled=allN;if(allN){$("o" + i).value=0;$("o" + i).dataset.v=0;}}
-cnt[i]=(allN&&i>=2)?0:num("o" + i);rest -=cnt[i];
-}
+let rest=qty;const cnt=[],prc=t[2];
+if(p.all){cnt[allN?2:0]=qty;}
+else{
+for(let i=1;i<p.opts.length;i++)rest -=cnt[i]=num("u" + i);
 if(rest<0){out.innerHTML='<p class="msg">内訳の枚数が注文枚数を超えています。</p>';return;}
-cnt[0]=rest;$("o0").value=rest;
-const prc=t[2].slice(),lab=p.opts.slice();
-if(p.all&&(allN||cnt[2]+ cnt[3]>0)){prc[0]=t[2][2];prc[1]=t[2][3];lab[0]="通常サイズ（ネーム＋番号もしくはネームor番号）";lab[1]="3Lサイズ（ネーム＋番号もしくはネームor番号）";}
-p.opts.forEach((o,i)=>{if(cnt[i])rows.push([lab[i]+ "（" + cnt[i]+ "枚 × " + yen(prc[i])+ "）",cnt[i]*prc[i]]);});
+cnt[0]=rest;$("u0").value=rest;
+}
+p.opts.forEach((o,i)=>{if(cnt[i])rows.push([o + "（" + cnt[i]+ "枚 × " + yen(prc[i])+ "）",cnt[i]*prc[i]]);});
 freeV=Math.max(0,...prc.filter((x,i)=>cnt[i]>0));
 }
 if(tot>=26&&freeV>0)rows.push(["26枚以上のご注文：1枚分無料（最も高い1枚）",-freeV,p.t==="std"?2:void 0]);
@@ -284,14 +280,14 @@ const total=rows.reduce((s,r)=>s + r[1],0);
 LAST={pn:p.n,sz:p.szl,q:tot,r:rows,t:total,w:String(eW),pl:rows.filter(r=>r[1]>0).map(r=>r[0]).join(" / ")};
 const msg="【クラTマガジン】見積の問い合わせ\n商品：" + p.n + "\n枚数：" + tot + "枚\n" +
 rows.map(r=>"・" + r[0]+ "：" +(r[1]<0?"-":"")+ yen(Math.abs(r[1]))).join("\n")+
-"\n概算合計（税込）：" + yen(total)+ "\n※自動見積の概算です。";
+"\n概算合計（税込）：" + yen(total)+ "\n※自動見積の概算です。" +(szx(p)[0]?"サイズの追加料金は含みません。":"");
 const tr=r=>'<tr><td>' + r[0]+ '</td><td>' +(r[1]<0?"-":"")+ yen(Math.abs(r[1]))+ '</td></tr>';
-const orderBtn='<a class="btn blue" href="' + ORDER_URL + '#e=' + stEnc()+ '" onclick="return goT(this.href)">この内容で注文する</a>';
+const orderBtn='<a class="btn blue" href="' + ORDER_URL + '#e=' + stEnc()+ '" onclick="return goT(this.href)">この内容で進める</a>';
 const lineBtn='<a class="btn" target="_blank" rel="noopener" href="https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID)+ '/?' + encodeURIComponent(msg)+ '">この内容で問い合わせる（LINE）</a>' +
 '<p class="note">LINEが開き、見積内容が入力された状態になります。送信ボタンを押すと送られます。</p>';
 out.innerHTML='<p class="total">' + yen(total)+ '</p><p class="per">税込 ／ 1枚あたり平均 ' + yen(total / tot)+ '</p>' + selHtml;
 o2.innerHTML=(tot>=26?WARN:'')+
-'<table>' +(p.t==="std"?[0,1,2].map(g=>{const a=rows.filter(r=>r[2]===g);return a.length?'<tr><th colspan="2" class="gh">' +["プリント代（色数で決まる料金）","ネーム・ゼッケン代（色数とは別料金）","サイズ加算・割引など"][g]+ '</th></tr>' + a.map(tr).join(""):"";}).join(""):rows.map(tr).join(""))+ '</table><p class="note">通常インクの場合の金額になります。特殊インクをご使用の場合は別途料金がかかります。</p>' +
+'<table>' +(p.t==="std"?[0,1,2].map(g=>{const a=rows.filter(r=>r[2]===g);return a.length?'<tr><th colspan="2" class="gh">' +["プリント代（色数で決まる料金）","ネーム・ゼッケン代（色数とは別料金）","オプション・割引など"][g]+ '</th></tr>' + a.map(tr).join(""):"";}).join(""):rows.map(tr).join(""))+ '</table><p class="note">通常インクの場合の金額になります。特殊インクをご使用の場合は別途料金がかかります。</p>' +
 dmsg.map(m=>'<p class="warn" style="font-size:.8rem">' + m + '</p>').join("")+(DSC.a?'<p class="note">メディアぷらす：商品到着後1週間以内に写真・動画を送ると1枚分無料です（スタッフが後ほど適用します）。</p>':'')+ orderBtn + lineBtn;
 }
 $("prod").addEventListener("input",buildForm);
