@@ -11,6 +11,7 @@
 @media(hover:hover) and (pointer:fine){.grid{scrollbar-width:auto;scroll-snap-type:none;padding-bottom:10px}.grid::-webkit-scrollbar{height:12px}.grid::-webkit-scrollbar-track{background:var(--accsoft);border-radius:9px}.grid::-webkit-scrollbar-thumb{background:var(--acc);border-radius:9px}.tabs{flex-wrap:wrap}}
 .dd{background:var(--card);margin:12px 0}.df{margin:0 0 8px 26px}.df label{margin:6px 0 4px}
 
+#ofields>.sec:first-child{margin-top:0;padding-top:0;border:0}#pmv>.card{border:0;box-shadow:none;padding:0;margin:0 0 10px}#pmv>.result{border:2px solid var(--acc);padding:14px}#pk,#psel{scroll-margin-top:90px}#pdt{margin-top:14px}
 .cm{display:flex;align-items:center;gap:6px}.cm input{width:76px;flex:none;text-align:center;padding:10px 6px}.cm span{white-space:nowrap}.pf{display:flex;align-items:center;gap:6px}.pf .pre{font-weight:700;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--accsoft)}.pf select{width:auto;flex:none}.lk{display:block;text-align:center;border:1.5px solid var(--acc);color:var(--acc);border-radius:10px;padding:10px;margin-top:8px;text-decoration:none;font-weight:700;font-size:.9rem}details.ink{margin:6px 0;padding:0 10px}details.ink summary{display:flex;align-items:center;gap:8px;font-weight:400;padding:11px 0}.sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}.sw.full{background:conic-gradient(#e7364a,#f5c400,#32b156,#1d2088,#aa62c8,#e7364a)}.il{max-height:220px;overflow:auto;border-top:1px solid var(--line);margin:0 -10px;-webkit-overflow-scrolling:touch}.ii{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer}.ir{display:flex;gap:4px;align-items:center}.ir details{flex:1;min-width:0}.rx{border:0;background:none;color:var(--sub);font-size:1.3rem;cursor:pointer;padding:6px 10px}.chd{display:flex;justify-content:space-between;align-items:center}.chd label{margin:0}.pp{padding:0 12px}.pp>summary{padding:12px 0}.gh2{position:sticky;top:0;background:var(--accsoft);font-weight:700;font-size:.78rem;padding:5px 12px}.ack{background:var(--accsoft);border-radius:10px;padding:8px 12px;margin:6px 0}button.lk{width:100%;background:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 #pop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end}#pop[hidden]{display:none}.pbox{background:#fff;width:100%;max-width:560px;margin:0 auto;height:85vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding:12px 12px 0}.phd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:8px}.pg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:16px;-webkit-overflow-scrolling:touch}.pg button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer}.pg img{width:100%;display:block;margin-bottom:2px}.pg button.on{border:2px solid var(--acc);background:var(--accsoft)}
 </style>
@@ -48,33 +49,31 @@ d.onclick=function(e){if(e.target===d)op(false)};
 </script>
 <main>
 
-<p class="lead">商品と枚数、プリント内容を選ぶと、概算の見積りが出ます。見積りをしなくても、下の「ご注文内容の入力」からそのままご注文いただけます。</p>
-<div class="card">
+<h1>注文内容の入力</h1>
+<p class="lead">注文用紙と同じ項目です。入力してLINEで送れば、用紙の記入・写真は不要です。</p>
+<div id="pmv" hidden><div class="card">
 <label>商品 <span class="hint" id="pkh">選んでください・横に動かすと他の商品</span></label>
 <select id="prod" hidden></select>
 <div class="psel" id="psel" hidden><img id="pimg" alt=""><div><b id="pnm"></b><p class="note" id="plainNote"></p></div><button type="button" class="chg" onclick="pkOpen(1);$('pk').scrollIntoView()">変更</button></div>
 <div id="pk"><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
-<label for="qty">注文枚数 <span class="hint">通常は10〜199枚</span></label>
-<input id="qty" type="number" inputmode="numeric" min="1" value="35">
+<div id="pdt" hidden><label for="qty">注文枚数 <span class="hint">通常は10〜199枚</span></label>
+<input id="qty" type="number" inputmode="numeric" min="1" placeholder="例：35">
 <div id="qnote"></div>
-<div id="dyn"></div>
+<div id="dyn"></div></div>
 </div>
-<div class="card result">
+<div class="card result" id="rsc" hidden>
 <div id="o1"></div>
-<details class="dd" id="ddw" hidden><summary id="dds">割引を使う</summary><div id="ew" style="margin-top:6px"></div><div id="dsc"></div></details>
+
 <div id="o2"></div>
 <div id="o3" aria-live="polite"></div>
 </div>
 <div class="card" id="tblBox" hidden><h2 style="font-size:1.05rem;margin:0 0 4px">料金表（無地込みの1枚の金額）</h2><p class="note" id="tblNote" style="margin:0 0 8px"></p><table class="tbl" id="tbl"></table><p class="note">ピンクの行が、入力した枚数の料金帯です。10〜19枚は新設の料金帯です。</p></div>
-<div class="card" id="orderBox">
-<h2 style="font-size:1.1rem;margin:0 0 4px">ご注文内容の入力（注文用紙）</h2>
-<p class="note" style="margin:0 0 6px">注文用紙と同じ項目です。入力してLINEで送れば、用紙の記入・写真は不要です。見積りをせずに、このままご注文いただけます。</p>
-<div id="osum" class="note" style="margin-bottom:6px"></div>
+</div><div class="card" id="orderBox">
 <div id="ofields"></div>
 <p class="note" style="margin-top:14px">★オーダーメイド商品につき、デザイン確定後の変更や商品到着後のデザイン変更等、お客様のご都合による返品・交換はご遠慮ください。<br>★お申込み後の商品／カラー／サイズ枚数の変更、およびキャンセルは原則できませんのでご注意ください。</p>
 <p class="msg" id="oerr" style="margin:10px 0"></p>
 <button class="btn blue" onclick="sendOrder()">LINEで注文内容を送る</button>
-<button type="button" class="add" style="width:100%" onclick="copyOrder()">LINEが開かない場合：内容をコピーする</button>
+<button type="button" class="add" style="width:100%;font-size:.82rem;padding:10px 4px" onclick="copyOrder()">メールで注文の場合 or 内容をコピーする</button>
 <p class="note" id="cmsg"></p>
 <textarea id="cbox" hidden readonly></textarea>
 <p class="note">LINEが開き、内容が入力された状態になります。送信ボタンを押すと注文の申し込みが届きます。</p>
@@ -130,7 +129,7 @@ const WARN = '<p class="warn">【ご注意】26枚以上のご注文は、1枚�
 const DESIGN_URL = "https://clat-m.github.io/index/design.html";
 const SHEET_URL = "https://clat-m.github.io/index/sheet.html";
 const LOG_URL = "https://script.google.com/macros/s/AKfycbwpk9uOB-tYJX5Se4IfPdElngANu-7oK9oc7vGDorBwy_f4NPXZN_TlTkpxYvAFr4anKA/exec", LOG_KEY = "clat-2026";
-let LOGD = null;
+let LOGD = null, PK = 0, KV = [];
 const LINE_ID = "@clat-m";
 let LAST = null, WHEN = 0, eW = 0;
 const DK = [["m","みんな割"],["r","リピ割"],["t","#タグ付け割"],["e","アンケート割"],["a","メディアぷらす"]];
@@ -159,7 +158,7 @@ return '<svg viewBox="0 0 64 64" width="72" height="72"><defs><linearGradient id
 const printUI = () => '<label>プリントする場所と色数 <span class="hint">場所をタップすると開きます</span></label><p class="note" style="margin:0 0 6px">場所ごとに、インクの色の数を選んでください。合計の色数で料金が決まります。ネーム・ゼッケンは色数に含みません。</p>' +
 '<details><summary>色数の数え方</summary><p class="note">・色数＝プリントに使うインクの色の数です。黒い文字＋赤いロゴなら2色です。<br>・同じ面（前・背中）は、横30cm×縦38cm以内なら、同じ色は何か所でも1色です。<br>・袖は片袖ずつで数えます。前・背中・袖の色は合計します。<br>・フルカラー＝写真やグラデーションなど、色数を数えられないデザイン。複数の場所に選べます。<br>・ネーム・ゼッケンは色数に含みません。<br>・5色以上は、1色増えるごとに「2色目から」の金額が加算されます。<br>・例：前に白文字＋黄色ロゴ、背中に白文字 → 合計3色分</p></details>' +
 PLACES.map((q, i) => '<details class="pd"><summary>' + shirt(q[3]) + '<span class="ttl">' + q[2] + '</span><span class="ps" id="ps' + i + '"></span></summary><div class="pb"><div class="chips">' +
-q[4].map(v => chip(q[0], v, '<span class="dots">' + (v === "0" ? "" : dots(v)) + '</span>' + (v === "F" ? '<span class="ot">3色以上はオトク</span>' : '') + '<span>' + (v === "0" ? "なし" : v === "F" ? "フルカラー" : v + "色") + '</span>', v === q[5])).join("") + '</div>' +
+q[4].map(v => chip(q[0], v, '<span class="dots">' + (v === "0" ? "" : dots(v)) + '</span>' + (v === "F" ? '<span class="ot">3色以上はオトク</span>' : '') + '<span>' + (v === "0" ? "なし" : v === "F" ? "フルカラー" : v + "色") + '</span>', v === "0")).join("") + '</div>' +
 '<div class="hint" style="margin:10px 0 4px">ネーム・ゼッケン</div><div class="chips">' +
 nmChips(q).map((o, i) => chip(q[1], o[0], '<span>' + o[1] + '</span>' + (o[2] ? '<span class="hint" style="font-size:.68rem">' + o[2] + '</span>' : ''), i === 0)).join("") + '</div>' +
 '</div></details>').join("") +
@@ -174,7 +173,7 @@ const im = i => IMG + String(+i + 1).padStart(2, "0") + ".jpg";
 $("tabs").innerHTML = CN.map(c => '<button type="button" class="tab" data-c="' + c[0] + '">' + c[1] + '</button>').join("");
 $("grid").innerHTML = DATA.map((p, i) => '<button type="button" class="it" data-i="' + i + '" data-k="' + CAT[i] + '"><img src="' + im(i) + '" alt="" loading="lazy"><b>' + p.n + '</b><small>' + (p.t === "std" ? "無地 " + yen(p.plain) : "プリント込み " + yen(Math.min(...p.tiers.map(t => t[2][0])))) + '〜</small></button>').join("");
 const pkTab = c => { document.querySelectorAll(".tab").forEach(e => e.classList.toggle("on", e.dataset.c === c)); document.querySelectorAll(".it").forEach((e, i) => { const j = GN[c] ? GN[c].indexOf(i) : -1; e.hidden = GN[c] ? j < 0 : !!c && e.dataset.k !== c; e.style.gridArea = j < 0 ? "" : (j / 4 | 0) + 1 + "/" + (j % 4 + 1); }); $("grid").scrollLeft = 0; };
-function pkOpen(o){ $("pk").hidden = !o; $("psel").hidden = !!o; $("pkh").hidden = !o; if (o){ pkTab(""); document.querySelectorAll(".it").forEach(e => e.classList.toggle("on", e.dataset.i === $("prod").value)); const g = $("grid"), s = g.querySelector(".on"); if (s) g.scrollLeft = s.offsetLeft - g.offsetLeft - 3; } }
+function pkOpen(o){ if (!o) PK = 1; ["pdt","rsc","cwrap"].forEach(k => { $(k).hidden = !PK; }); $("cno").hidden = !!PK; $("pk").hidden = !o; $("psel").hidden = !!o; $("pkh").hidden = !o; if (o){ pkTab(""); document.querySelectorAll(".it").forEach(e => e.classList.toggle("on", e.dataset.i === $("prod").value && !!PK)); const g = $("grid"), s = g.querySelector(".on"); if (s) g.scrollLeft = s.offsetLeft - g.offsetLeft - 3; } }
 $("tabs").onclick = e => { const t = e.target.closest(".tab"); if (t) pkTab(t.dataset.c); };
 $("grid").onclick = e => { const t = e.target.closest(".it"); if (!t) return; $("prod").value = t.dataset.i; buildForm(); pkOpen(0); $("psel").scrollIntoView({block: "center"}); };
 const WH = '<label class="opts"><input type="checkbox" data-d="w80">超早割（納期の20日前まで）-80円/枚</label><label class="opts"><input type="checkbox" data-d="w50">早割（納期の14日前まで）-50円/枚</label><div class="hint" style="margin:0 0 6px 26px">超早割と早割は、どちらか一方です。</div>';
@@ -191,7 +190,7 @@ else if (e.type === "checkbox") e.checked = !!DSC[k];
 else e.value = DSC[k] || ""; });
 document.querySelectorAll("[data-f]").forEach(e => { e.hidden = !DSC[e.dataset.f]; });
 const n = DK.filter(d => DSC[d[0]]).length + (WHEN ? 1 : 0);
-$("dds").textContent = "割引を使う" + (n ? "（" + n + "件選択中）" : "");
+
 }
 document.addEventListener("input", e => { const t = e.target, k = t.dataset && t.dataset.d; if (!k) return;
 if (k === "w80" || k === "w50") WHEN = t.checked ? +k.slice(1) : 0; else DSC[k] = t.type === "checkbox" ? (t.checked ? 1 : 0) : t.value;
@@ -201,6 +200,7 @@ function buildForm(){
 const p = DATA[$("prod").value];
 $("plainNote").textContent = (p.t === "std" ? "無地価格：" + p.plain.toLocaleString("ja-JP") + "円\n" : "") + (p.sz ? "サイズ：" + p.sz : "");
 $("pimg").src = im($("prod").value); $("pnm").textContent = p.n;
+if ($("psum")) KV = PNM.map(pv);
 let h = szx(p).join("<br>");
 if (h) h = '<p class="warn" id="szw">' + h + '<br><span class="hint">1枚あたりの追加料金です。概算の金額には含まれていません。</span></p>' + (p.xn ? '<p class="note">' + p.xn + '</p>' : "");
 if (p.t === "std"){
@@ -215,10 +215,12 @@ p.opts.map((o,i)=> '<div><div class="hint">' + o + (i ? '' : '（残り全部）
 if (p.note) h += '<p class="note">' + p.note + '</p>';
 }
 $("dyn").innerHTML = h;
+PNM.forEach((n, i) => { const e = document.querySelector('input[name="' + n + '"][value="' + KV[i] + '"]'); if (e) e.checked = true; });
 if ($("colors")){ $("colors").innerHTML = ""; addColor(); }
 $("dyn").querySelectorAll("input,select").forEach(e => e.addEventListener("input", calc));
 calc();
 }
+const PNM = ["pf","pb","pr","pl","nf","nb","nr","nl"];
 const pv = n => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : "0"; };
 function cstate(){ const v = ["pf","pb","pr","pl"].map(pv); return {v: v, fullN: v.filter(x => x === "F").length, cols: v.reduce((a, x) => a + (x === "F" ? 0 : +x), 0)}; }
 function drawTbl(p, t){
@@ -239,8 +241,7 @@ const upPs = () => PLACES.forEach((q, i) => { const e = $("ps" + i); if (!e) ret
 const stEnc = () => { const p = DATA[$("prod").value]; return enc({p: +$("prod").value, q: num("qty"), v: ["pf","pb","pr","pl","nf","nb","nr","nl"].map(pv), x: (p.xs || []).map((_, i) => num("x" + i)), s: $("sur") && $("sur").checked ? 1 : 0, o: [1, 2, 3].map(i => num("u" + i)), a: $("allname") && $("allname").checked ? 1 : 0, w: WHEN, d: DSC}); };
 function calc(){
 const p = DATA[$("prod").value], qty = num("qty"), out = $("o1"), o2 = $("o2");
-LAST = null; eW = 0; depUpd(); o2.innerHTML = $("o3").innerHTML = ""; $("ddw").hidden = true;
-$("osum").textContent = "見積り：未算出（スタッフが金額をご案内します）";
+LAST = null; eW = 0; depUpd(); o2.innerHTML = $("o3").innerHTML = "";
 const allN = !!(p.all && $("allname") && $("allname").checked);
 const tot = qty;
 if (p.t === "std") upPs();
@@ -248,13 +249,11 @@ $("qnote").innerHTML = (tot >= 26 ? "" : '<p class="hint">26枚以上のご注�
 const t = p.tiers.find(x => tot >= x[0] && tot <= x[1]);
 drawTbl(p, t);
 if (!t){
-out.innerHTML = '<p class="msg">この枚数の場合はお問い合わせください。</p>';
+out.innerHTML = !qty ? '<p class="note" style="margin:0">注文枚数を入れると、概算の金額が出ます。</p>' : '<p class="msg">この枚数の場合はお問い合わせください。</p>';
 sumSizes();
 return;
 }
-$("ddw").hidden = false; $("ew").hidden = p.t !== "std";
-$("ew").innerHTML = p.t === "std" ? WH : "";
-if (!$("dsc").firstChild) $("dsc").innerHTML = dscHtml(0);
+
 syncD();
 let rows = [], freeV = 0, selHtml = "", dmsg = [], mp = 0;
 if (p.t === "std"){
@@ -306,7 +305,7 @@ const sub0 = rows.reduce((s, r) => s + r[1], 0);
 if (p.t !== "std" && DSC.m) dmsg.push("みんな割は、ふるプリ・無地・タオルは対象外です。");
 const total = rows.reduce((s, r) => s + r[1], 0);
 LAST = {pn: p.n, sz: p.szl, q: tot, r: rows, t: total, w: String(eW), pl: rows.filter(r => r[1] > 0).map(r => r[0]).join(" / ")};
-$("osum").innerHTML = "見積：" + esc(p.n) + "／" + tot + "枚／概算 " + yen(total) + "（税込）"; sumSizes();
+sumSizes();
 
 const tr = r => '<tr><td>' + r[0] + '</td><td>' + (r[1] < 0 ? "-" : "") + yen(Math.abs(r[1])) + '</td></tr>';
 const orderBtn = "";
@@ -330,6 +329,7 @@ const SEC = [
 ["代表者", [["rep","代表者名","text",,1],["repk","代表者名（フリガナ）","text"],["rept","代表者は","r",["生徒","先生"]],["mob","携帯番号","tel",,1],["tutor","ご担任のお名前","text"]]],
 ["お届け先", [["ztype","お届け先の種類","r",["学校","自宅","友人宅"]],["zip","郵便番号（入れると住所が自動で入ります）","tel"],["addr","住所","textarea"],["rname","お名前","text"],["rtel","電話番号","tel"]]],
 ["学割特典", null, "disc"],
+["商品を選ぶ", null, "prod"],
 ["サイズ・商品カラー", null, "colors"],
 ["プリント位置・サイズ", null, "pos"],
 ["その他", [["budget","ご希望制作予算（1枚あたり・円）","text"],["memo","その他ご要望","textarea"]]]
@@ -386,8 +386,10 @@ if (m[1] === "F") f.value = m[2]; else { $("p_" + POPK + "_sp").value = m[1] + "
 popClose(); });
 $("ofields").innerHTML = SEC.map(s => '<h3 class="sec">' + s[0] + '</h3>' + (s[1] ? s[1].map(fHtml).join("") :
 s[2] === "disc" ? '<p class="note" style="margin:0 0 4px">見積りで選んだ特典は、引き継がれます。割引額は、スタッフが内容を確認して適用します。</p><div id="ods"><div id="odw">' + WH + '</div>' + dscHtml(1) + '</div>' :
-s[2] === "colors" ? '<p class="note">サービス枚数（26枚以上で1枚無料）を含めた、必要なサイズ枚数をすべて記入してください。</p><div id="colors"></div><button type="button" class="add" onclick="addColor()">＋ 色を追加</button><p class="note" id="cnote" hidden>4色以上は、注文用紙に入りきらないため、別紙（別の用紙）でご用意します。</p><div class="hint" id="ssum" style="margin-top:6px"></div><p class="msg" id="qwarn" style="margin-top:4px"></p><label class="opts" style="margin-top:12px"><input type="checkbox" id="fix">商品カラー・サイズ・枚数について、以降変更はありません <span class="hint">必須</span></label>' :
+s[2] === "prod" ? '<div id="pslot"></div>' :
+s[2] === "colors" ? '<p class="note" id="cno">先に、上の「商品を選ぶ」で商品を選んでください。</p><div id="cwrap" hidden><p class="note">サービス枚数（26枚以上で1枚無料）を含めた、必要なサイズ枚数をすべて記入してください。</p><div id="colors"></div><button type="button" class="add" onclick="addColor()">＋ 色を追加</button><p class="note" id="cnote" hidden>4色以上は、注文用紙に入りきらないため、別紙（別の用紙）でご用意します。</p><div class="hint" id="ssum" style="margin-top:6px"></div><p class="msg" id="qwarn" style="margin-top:4px"></p><label class="opts" style="margin-top:12px"><input type="checkbox" id="fix">商品カラー・サイズ・枚数について、以降変更はありません <span class="hint">必須</span></label></div>' :
 POS.map(posHtml).join("") + '<div id="nmw" hidden><h4 style="margin:16px 0 4px;font-size:.95rem">ネーム・ゼッケンのインクカラー</h4><div id="ink_nm">' + inkRow(0, 1) + '</div><button type="button" class="add" data-addink="nm">＋ 色を追加</button><p class="note">ネーム・ゼッケンは、蛍光・メタリック・ラメインクはご利用いただけません。</p></div>')).join("");
+$("pslot").appendChild($("pmv")); $("pmv").hidden = false;
 syncD();
 const whenV = () => LAST ? LAST.w : DATA[$("prod").value].t === "std" ? String(WHEN) : "0", whenN = () => ({80: "超早割", 50: "早割"})[whenV()] || "";
 const depUpd = () => { $("odw").hidden = DATA[$("prod").value].t !== "std"; $("nmw").hidden = !["nf","nb","nr","nl"].some(n => pv(n) !== "0"); SEC.forEach(s => { if (s[1]) s[1].forEach(x => { if (x[5]) $("w_" + x[0]).hidden = rv(x[5][0]) !== x[5][1]; }); }); POS.forEach(p => { $("sz_" + p[0]).hidden = rv("p_" + p[0] + "_size") !== "指定"; }); };
@@ -442,11 +444,12 @@ const ni = $("nmw").hidden ? "" : [].slice.call(document.querySelectorAll("#ink_
 if (SPEC.length) f.spec = SPEC;
 return f;
 }
+const prTxt = () => { const p = DATA[$("prod").value]; return (p.t === "std" ? PLACES.map(q => { const c = pv(q[0]), m = pv(q[1]), a = []; if (c !== "0") a.push(c === "F" ? "フルカラー" : c + "色"); if (m !== "0") a.push(NMLAB[m]); return a.length ? q[2].replace("（むね側）", "") + a.join("＋") : ""; }) : p.all ? [$("allname").checked ? "ネーム・番号あり" : ""] : p.opts.map((o, i) => i && num("u" + i) ? o + num("u" + i) + "枚" : "")).filter(Boolean).join(" / "); };
 function buildMsg(){
 const err = $("oerr"); err.textContent = "";
 const f = collect();
 if (INKERR){ err.textContent = INKERR; return; }
-const miss = ["school", "rep", "mob"].filter(k => !f[k]).map(k => LBL[k]);
+const miss = ["school", "rep", "mob"].filter(k => !f[k]).map(k => LBL[k]).concat(PK ? [] : ["商品"]);
 if (miss.length){ err.textContent = "未入力の必須項目：" + miss.join("、"); return; }
 const c = rowsC().filter(r => cnt(r.s)), sum = sumSizes();
 if (!sum){ err.textContent = "商品カラー・サイズ別の枚数を入力してください。"; return; }
@@ -458,7 +461,7 @@ const p = DATA[$("prod").value], w = whenV(), day = new Date().toISOString().sli
 const base = SHEET_URL || location.href.split("#")[0], ok = !/studioiframesandbox/.test(base);
 const cs = c.map(r => r.c + " " + Object.keys(r.s).map(z => sl(z) + ":" + r.s[z]).join(" ")).join(" / ");
 const z = {p: p.n, sz: p.szl, q: sum, t: LAST ? LAST.t : null, w: w, d: day, c: c.map(r => [r.c, r.s]), f: f, e: diff ? LAST.q : 0};
-let msg = "【クラTマガジン】ご注文\n" + (ok ? "▼注文書（スタッフ用）\n" + base + "#o=" + enc(z) + "\n\n" : "") + "学校名：" + f.school + "（" + (f.cls || "") + "）\n代表者：" + f.rep + "　携帯：" + f.mob + "\n商品：" + p.n + "／" + sum + "枚" + (LAST ? "　概算：" + yen(LAST.t) + (diff ? "（見積時の" + LAST.q + "枚での金額）" : "") + (szx(p)[0] ? "\n※サイズの追加料金は概算に含みません（" + szx(p).join("、") + "）" : "") : "　概算：見積りなし") + (LAST && LAST.pl ? "\nプリント内容：" + LAST.pl : "") +
+let msg = "【クラTマガジン】ご注文\n" + (ok ? "▼注文書（スタッフ用）\n" + base + "#o=" + enc(z) + "\n\n" : "") + "学校名：" + f.school + "（" + (f.cls || "") + "）\n代表者：" + f.rep + "　携帯：" + f.mob + "\n商品：" + p.n + "／" + sum + "枚" + (LAST ? "　概算：" + yen(LAST.t) + (diff ? "（見積時の" + LAST.q + "枚での金額）" : "") + (szx(p)[0] ? "\n※サイズの追加料金は概算に含みません（" + szx(p).join("、") + "）" : "") : "　概算：見積りなし") + (LAST && LAST.pl ? "\nプリント内容：" + LAST.pl : !LAST && prTxt() ? "\nプリント内容：" + prTxt() : "") +
 "\nお届け希望：" + (f.asap ? "出来上がり次第OK" : (fmtD(f.want) || "未入力")) + "\nご使用日：" + (fmtD(f.use) || "未入力") + "\nカラー・サイズ：" + cs;
 const skip = ["school", "cls", "rep", "mob", "want", "use", "asap"];
 msg += (diff ? "\n※注文内容の枚数（" + sum + "枚）が見積りの枚数（" + LAST.q + "枚）と異なります。注文内容の枚数で進めます。" : "") + (c.length > 3 ? "\n※商品カラーが" + c.length + "色のため、注文用紙は別紙で作成されます。" : "") + "\n" + Object.keys(f).filter(k => skip.indexOf(k) < 0).map(k => LBL[k] + "：" + val(f[k])).join("\n").replace(/\n*$/, "") + "\n\n【このまま送信してください】";
@@ -473,8 +476,8 @@ function copyOrder(){
 const m = buildMsg(); if (!m) return; logOrder("コピーボタン");
 const box = $("cbox"), say = t => { $("cmsg").textContent = t; };
 box.hidden = false; box.value = m;
-const done = () => say("コピーしました。公式LINEのトーク画面に貼り付けて送信してください。");
-const manual = () => say("下の枠の文章を全選択してコピーし、公式LINEのトーク画面に貼り付けて送信してください。");
+const done = () => say("コピーしました。メール、または公式LINEのトーク画面に貼り付けて送信してください。");
+const manual = () => say("下の枠の文章を全選択してコピーし、メール、または公式LINEのトーク画面に貼り付けて送信してください。");
 const fb = () => { box.select(); try { document.execCommand("copy") ? done() : manual(); } catch (e) { manual(); } };
 if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(done, fb); else fb();
 }
